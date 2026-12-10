@@ -49,10 +49,23 @@ Source: "..\bin\FPEval.exe";      DestDir: "{app}"; Flags: ignoreversion
 Source: "..\bin\FPEvalCli.exe";   DestDir: "{app}"; Flags: ignoreversion
 Source: "..\bin\FPWorker64.exe";  DestDir: "{app}"; Flags: ignoreversion
 Source: "..\bin\FPWorker32.exe";  DestDir: "{app}"; Flags: ignoreversion
-Source: "..\bin\plugins\x64\*.dll"; DestDir: "{app}\plugins\x64"; Flags: ignoreversion
-Source: "..\bin\plugins\x86\*.dll"; DestDir: "{app}\plugins\x86"; Flags: ignoreversion
+; plugins에는 평가 프로그램 검증용 시험 DLL만 넣는다. 팀 알고리즘(DMD)은 설치 파일과 별도로 제출하고,
+; 이전 알고리즘(FPAlgo·FPAlgoV1과 그 FRFXLL.dll)은 설치하지 않는다. 와일드카드를 쓰지 않아 bin\plugins의 다른 DLL이 섞이지 않는다.
+Source: "..\bin\plugins\x64\Dummy_OK.dll";    DestDir: "{app}\plugins\x64"; Flags: ignoreversion
+Source: "..\bin\plugins\x64\Bad_Crash.dll";   DestDir: "{app}\plugins\x64"; Flags: ignoreversion
+Source: "..\bin\plugins\x64\Bad_Timeout.dll"; DestDir: "{app}\plugins\x64"; Flags: ignoreversion
+Source: "..\bin\plugins\x64\Bad_Score.dll";   DestDir: "{app}\plugins\x64"; Flags: ignoreversion
+Source: "..\bin\plugins\x64\Bad_Size.dll";    DestDir: "{app}\plugins\x64"; Flags: ignoreversion
+Source: "..\bin\plugins\x64\Bad_Random.dll";  DestDir: "{app}\plugins\x64"; Flags: ignoreversion
+Source: "..\bin\plugins\x86\Dummy_OK.dll";    DestDir: "{app}\plugins\x86"; Flags: ignoreversion
+Source: "..\bin\plugins\x86\Bad_Crash.dll";   DestDir: "{app}\plugins\x86"; Flags: ignoreversion
+Source: "..\bin\plugins\x86\Bad_Timeout.dll"; DestDir: "{app}\plugins\x86"; Flags: ignoreversion
+Source: "..\bin\plugins\x86\Bad_Score.dll";   DestDir: "{app}\plugins\x86"; Flags: ignoreversion
+Source: "..\bin\plugins\x86\Bad_Size.dll";    DestDir: "{app}\plugins\x86"; Flags: ignoreversion
+Source: "..\bin\plugins\x86\Bad_Random.dll";  DestDir: "{app}\plugins\x86"; Flags: ignoreversion
 Source: "..\README.md";           DestDir: "{app}"; Flags: ignoreversion isreadme
-; plugins의 FRFXLL.dll(FingerJetFX OSE, LGPL-3.0) 배포 조건: 고지문과 라이선스 원문 동봉
+; 고지문과 FingerJetFX OSE(LGPL-3.0) 라이선스 원문. 설치 파일에는 FRFXLL.dll이 없지만,
+; 함께 제출하는 DMD 실행 폴더가 FingerJet을 쓰므로 출처 고지를 유지한다.
 Source: "..\NOTICE.md";           DestDir: "{app}"; Flags: ignoreversion
 Source: "..\third_party\FingerJetFXOSE\COPYRIGHT.txt";      DestDir: "{app}\licenses\FingerJetFXOSE"; Flags: ignoreversion
 Source: "..\third_party\FingerJetFXOSE\COPYING.txt";        DestDir: "{app}\licenses\FingerJetFXOSE"; Flags: ignoreversion
@@ -74,6 +87,15 @@ Source: "..\testdb\FVC2004_DB1_B\*.tif"; DestDir: "{app}\testdb\FVC2004_DB1_B"; 
 
 ; 결과 폴더·설정 파일은 프로그램이 처음 실행될 때 실행한 사용자의 문서\FPEval에 직접 만든다.
 ; (설치 프로그램이 만들면 관리자 계정으로 설치할 때 다른 사용자의 문서 폴더에 생길 수 있음)
+
+[InstallDelete]
+; 이전 버전 위에 설치할 때 남아 있는 이전 알고리즘 DLL을 지운다.
+Type: files; Name: "{app}\plugins\x64\FPAlgo.dll"
+Type: files; Name: "{app}\plugins\x64\FPAlgoV1.dll"
+Type: files; Name: "{app}\plugins\x64\FRFXLL.dll"
+Type: files; Name: "{app}\plugins\x86\FPAlgo.dll"
+Type: files; Name: "{app}\plugins\x86\FPAlgoV1.dll"
+Type: files; Name: "{app}\plugins\x86\FRFXLL.dll"
 
 [Icons]
 Name: "{group}\FPEval";        Filename: "{app}\FPEval.exe"
